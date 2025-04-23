@@ -1,6 +1,6 @@
 <!-- This file is a reusable header for each page -->
 <?php 
-// import the file that sets the element of each page
+// import the file that sets the title element of each page
 include "includes/title.php";
 ?>
 <!DOCTYPE HTML>
