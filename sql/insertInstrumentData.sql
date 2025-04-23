@@ -11,6 +11,15 @@ VALUES  (20, 18.00, 'Chris', 'Barnes'),
         (18, 15.00, 'James', 'Park'),
         (15, 13.50, 'Fred', 'Brown');
 
+-- More Employees
+INSERT INTO Employee (CommissionRate, PayRate, EmpFN, EmpLN) VALUES
+(10, 18.50, 'Jason', 'Ward'),
+(15, 18.50, 'Kevin', 'Walsh'),
+(12, 21.00, 'Catherine', 'Leach'),
+(10, 21.00, 'Sierra', 'Horton'),
+(11, 15.00, 'Emma', 'Caplan'),
+(11, 15.00, 'Ally', 'Russell');
+
 
 -- Accessories
 INSERT INTO Accessory (Name, Price)
@@ -89,3 +98,20 @@ INSERT INTO Pickup (Pickup, SerialNum)
 VALUES ('Humbucker Bridge', 2058345);
 
 -- Orchestra Instruments
+
+-- Trigger
+CREATE TABLE LogTable (
+    logID INT AUTO_INCREMENT PRIMARY KEY,
+    action VARCHAR(255),
+    logTime TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+DELIMITER //
+CREATE TRIGGER after_accessory_insert
+AFTER INSERT ON Accessory
+FOR EACH ROW
+BEGIN
+    INSERT INTO LogTable(action)
+    VALUES (CONCAT('Added accessory: ', NEW.Name));
+END //
+DELIMITER ;
