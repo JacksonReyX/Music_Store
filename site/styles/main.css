@@ -16,9 +16,11 @@ html {
 }
 #nav li a:link , #nav li a:visited{
     color: #F2F2F2;
+    text-decoration: none;
 }
 #nav li a:hover , #nav li a:active{
     color: #BA9731;
+    text-decoration: underline;
 }
 
 #current {
@@ -32,7 +34,7 @@ main {
 }
 img {
     text-align: center;
-    width: 70%;
+    width: 50%;
     height: auto;
 }
 button {
