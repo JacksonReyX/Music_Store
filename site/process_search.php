@@ -1,12 +1,17 @@
 <?php
+ini_set('display_errors', '1');
 	require "includes/header.php";
+    $word = $_GET['word'];
+    $word = '%'.$word.'%';
 	try{
 		require_once('../../pdo_connect_final.php'); //Connect to the database
 		$sql = 'SELECT *
                 FROM Accessory
-                WHERE Name LIKE ?;'; // SQL Query
+                WHERE Name LIKE ?'; // SQL Query
+        $stmt = $dbc->prepare($sql);
         $stmt->bindParam(1, $word);
-		$result = $dbc-> query($sql);
+		$stmt->execute();	
+        $result = $stmt->fetchAll();
 	} catch (PDOException $e){
 		echo $e->getMessage();
 	}

@@ -9,7 +9,8 @@
             FROM 
                 Employee e1
             JOIN 
-                Employee e2 ON e1.PayRate = e2.PayRate AND e1.EmployeeID != e2.EmployeeID;'; // SQL Query
+                Employee e2 ON e1.PayRate = e2.PayRate
+            WHERE e1.EmployeeID != e2.EmployeeID AND e1.EmpFN > e2.EmpFN;'; // SQL Query
 		$result = $dbc-> query($sql);
 	} catch (PDOException $e){
 		echo $e->getMessage();
