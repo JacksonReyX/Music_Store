@@ -1,25 +1,11 @@
 <?php
 	require "includes/header.php";
-	try{
-		require_once('../../pdo_connect_final.php'); //Connect to the database
-		$sql = ''; // SQL Query
-		$result = $dbc-> query($sql);
-	} catch (PDOException $e){
-		echo $e->getMessage();
-	}
+    echo '<h2>Search for an Accessory:</h2>';
+	echo '<form method = "get" action = "process_search.php">';
+	echo '<label for="word">Enter all of an accessory\'s name: </label>';
+	echo '<input type="text" word = "word" id = "word">';
+	echo '<input type="submit" name="submit" value="Submit" id = "submit">';
+	echo '</form>';
 
-    echo "<h2></h2>"; // SQL Query Title Here
-
-    echo "<table>";
-    echo "<tr>";
-    echo "<th>COLUMN NAME</th>"; // repeat this statement for each column name
-    echo "</tr>";
-
-    foreach ($result as $row) {
-        echo "<tr>";
-        echo "<td>".$row['column']."</td>"; // repeat this statement for each column
-        echo "</tr>";
-    }
-
-    echo "</table></main></body></html>" // close all remaining html tags
+    echo "</table></main></body></html>"; // close all remaining html tags
 ?>

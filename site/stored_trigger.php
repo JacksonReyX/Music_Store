@@ -21,5 +21,5 @@
         echo "</tr>";
     }
 
-    echo "</table></main></body></html>" // close all remaining html tags
+    echo "</table></main></body></html>"; // close all remaining html tags
 ?>
