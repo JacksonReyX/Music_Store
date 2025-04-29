@@ -1,7 +1,7 @@
 <?php
 	require "includes/header.php";
 	try{
-		require_once('../../pdo_connect.php'); //Connect to the database
+		require_once('../../pdo_connect_final.php'); //Connect to the database
 		$sql = ''; // SQL Query
 		$result = $dbc-> query($sql);
 	} catch (PDOException $e){
