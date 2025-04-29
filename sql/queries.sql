@@ -87,6 +87,9 @@ BEGIN
 END //
 DELIMITER ;
 
+SELECT getFullName(CustomerID) as CustomerName
+FROM Customer;
+
 
 -- Stored Procedure
 DELIMITER //
@@ -99,6 +102,7 @@ BEGIN
 END //
 DELIMITER ;
 
+CALL getAccessoriesByEmployee(2);
 
 -- Trigger
 CREATE TABLE LogTable (
