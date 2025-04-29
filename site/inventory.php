@@ -14,7 +14,6 @@ require "includes/header.php";
         <a href="subquery.php"><button type="button">Subquery</button></a><br>
         <a href="stored_function.php"><button type="button">Stored Function</button></a><br>
         <a href="stored_procedure.php"><button type="button">Stored Procedure</button></a><br>
-        <a href="stored_trigger.php"><button type="button">Stored Trigger</button></a>
 </main>
 </body>
 </html>
